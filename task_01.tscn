@@ -1,0 +1,50 @@
+[gd_scene load_steps=5 format=3 uid="uid://bm2m4dtot603m"]
+
+[ext_resource type="Script" uid="uid://d0sno5qgslmdl" path="res://game.gd" id="1_klrkg"]
+[ext_resource type="Theme" uid="uid://p6ily2d3rb8i" path="res://default_theme.tres" id="1_yll68"]
+[ext_resource type="PackedScene" uid="uid://biybuw70twq06" path="res://player.tscn" id="3_6cf53"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6cf53"]
+radius = 17.0
+height = 930.0
+
+[node name="Task01" type="Node2D"]
+script = ExtResource("1_klrkg")
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1151.0
+offset_bottom = 113.0
+theme = ExtResource("1_yll68")
+
+[node name="Label" type="Label" parent="UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Score: "
+metadata/_edit_use_anchors_ = true
+
+[node name="BackGround" type="Sprite2D" parent="."]
+
+[node name="DuckSpawnTimer" type="Timer" parent="."]
+autostart = true
+
+[node name="player" parent="." node_paths=PackedStringArray("labelText") instance=ExtResource("3_6cf53")]
+position = Vector2(578, 521)
+labelText = NodePath("../UI/Label")
+
+[node name="boundaries" type="StaticBody2D" parent="."]
+
+[node name="rightBoundary" type="CollisionShape2D" parent="boundaries"]
+position = Vector2(-19, 268)
+shape = SubResource("CapsuleShape2D_6cf53")
+
+[node name="leftBoundary" type="CollisionShape2D" parent="boundaries"]
+position = Vector2(1175, 276)
+shape = SubResource("CapsuleShape2D_6cf53")
+
+[connection signal="timeout" from="DuckSpawnTimer" to="." method="_on_duck_spawn_timer_timeout"]
